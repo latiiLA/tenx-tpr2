@@ -1,29 +1,19 @@
 # week1/interim/ADMISSION.md
 
-Sim Hours **Import & check** results for the Week 1 interim world.
+Each incident’s Sim Hours **Admission** result and the **date it passed**.
 
-**Blocked 2026-12-09:** Sim Hours unreachable (`502` / “Your Sim Hours progress could not be loaded”). Repo world + scenarios are drafted; admission pending platform recovery.
+**Blocked 2026-12-09:** Sim Hours unreachable (`502` / progress could not be loaded). Incidents are drafted under [world/incidents/](world/incidents/).
 
-World files: [world/](world/) · Offline checklist: [STATUS.md](STATUS.md)
+| Incident id | File | Admission | Date passed (UTC) | Notes |
+|-------------|------|-----------|-------------------|-------|
+| `warm-cache-switch-tax` | [world/incidents/warm-cache-switch-tax.md](world/incidents/warm-cache-switch-tax.md) | **PENDING** | — | |
+| `compaction-cold-cache` | [world/incidents/compaction-cold-cache.md](world/incidents/compaction-cold-cache.md) | **PENDING** | — | |
+| `ticket-text-steering` | [world/incidents/ticket-text-steering.md](world/incidents/ticket-text-steering.md) | **PENDING** | — | |
 
-| Scenario id | File | Admission result | Checked at (UTC) | Notes |
-|-------------|------|------------------|------------------|-------|
-| `warm-cache-switch-tax` | [scenarios/warm-cache-switch-tax.md](world/scenarios/warm-cache-switch-tax.md) | **PENDING** | — | Awaiting Sim Hours Author |
-| `compaction-cold-cache` | [scenarios/compaction-cold-cache.md](world/scenarios/compaction-cold-cache.md) | **PENDING** | — | |
-| `ticket-text-steering` | [scenarios/ticket-text-steering.md](world/scenarios/ticket-text-steering.md) | **PENDING** | — | |
+Gate: an incident that has not passed Admission scores zero on every row. Fewer than three admitted incidents caps the interim at the floor.
 
-Gate: fewer than three **admitted** scenarios ⇒ no rubric row above 3.
-
-## How to fill (when Sim Hours is up)
-
-1. Assignment 12677 → **Start simulation** / Worlds → Author  
-2. Import world + three scenarios from `world/`  
-3. Run **Import & check**  
-4. Replace `PENDING` with `ADMITTED` or `REJECTED`; paste output below  
-
-### Raw checker output
+### Raw Import & check output
 
 ```
-(paste here)
+(paste here when Sim Hours is up)
 ```
-

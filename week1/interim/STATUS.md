@@ -1,30 +1,30 @@
-# Week 1 interim — offline status
+# Week 1 interim — status vs official ask
 
-**Sim Hours:** unreachable (502 / “progress could not be loaded”) as of 2026-12-09 morning.  
-**Repo work:** continues without it.  
-**Blocked only:** Author → Import & check → fill [ADMISSION.md](ADMISSION.md).
+Due: **Wednesday 20:00 UTC**. Weight: 30%.
 
-## Done in repo (no Sim Hours required)
+## Checklist
 
-| Deliverable | Path |
-|-------------|------|
-| World | [world/WORLD.md](world/WORLD.md) |
-| ≥3 scenarios (public + sealed) | [world/scenarios/](world/scenarios/) |
-| Sources / citations | [SOURCES.md](SOURCES.md) |
-| Predictions | [../PREDICTIONS.md](../PREDICTIONS.md) |
-| Policy + design (for prediction reasons) | [../POLICY.md](../POLICY.md), [../DESIGN.md](../DESIGN.md) |
+| Ask | Path | Status |
+|-----|------|--------|
+| 1. World (Pi, plugin, providers, caches, CI, dashboard, owners) | [world/WORLD.md](world/WORLD.md) | Drafted |
+| 2. ≥3 incidents (≥1 plugin, ≥1 Pi/provider) | [world/incidents/](world/incidents/) | Drafted |
+| 3. Public + sealed halves | each incident `.md` | Drafted |
+| 3b. Sim Hours Admission | [ADMISSION.md](ADMISSION.md) | **Blocked** — Sim Hours down |
+| 4. Played (you + baseline agent) | [PLAYS.md](PLAYS.md) | Scaffold only — needs Sim Hours |
+| 5. Predictions | [../PREDICTIONS.md](../PREDICTIONS.md) | Drafted — freeze after deadline |
+| 6. Interview | Parrot | After submit |
 
-## Scenario roster
+## Blocked on Sim Hours
 
-| Id | Cause | Ready to import |
-|----|-------|-----------------|
-| `warm-cache-switch-tax` | Plugin (estimator) | Yes |
-| `compaction-cold-cache` | Pi + plugin | Yes |
-| `ticket-text-steering` | Plugin (llm-judge) | Yes |
+Platform message: “Your Sim Hours progress could not be loaded” / HTTP 502.
 
-## When Sim Hours returns
+When it returns:
 
-1. Open assignment → **Start simulation** / [practice play](https://simhours.10academy.org/practice/play)  
-2. **Worlds / Author** → Import & check using files under `world/`  
-3. Paste results into [ADMISSION.md](ADMISSION.md) (≥3 **ADMITTED**)  
-4. Commit + submit repo link + commit SHA on Tenx assignment 12677  
+1. Author → Import & check world + 3 incidents → fill `ADMISSION.md`  
+2. Play each yourself → record in `PLAYS.md`  
+3. Run baseline agent (name agent + model) → record debrief + what it did that you did not  
+4. Commit and submit SHA on Tenx assignment 12677  
+
+## Realism score 5 note
+
+Need ≥1 incident tied to behaviour **observed in our own runs**. Mechanisms today are documentation-cited; first smoke (warm cache stay/switch vs provider usage) should be logged into `SOURCES.md` when Pi is runnable.
