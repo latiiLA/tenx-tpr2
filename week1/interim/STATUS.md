@@ -6,8 +6,8 @@ Due: **Wednesday 20:00 UTC**. Weight: 30%.
 
 | Ask | Path | Status |
 |-----|------|--------|
-| 1. World (Pi, plugin, providers, caches, CI, dashboard, owners) | [world/WORLD.md](world/WORLD.md) | Drafted |
-| 2. ≥3 incidents (≥1 plugin, ≥1 Pi/provider) | [world/incidents/](world/incidents/) | Drafted |
+| 1. World (Pi, plugin, providers, caches, CI, dashboard, owners) | [world/WORLD.md](world/WORLD.md) + [world/code/](world/code/) → [world/dist/](world/dist/) | **Coded + JSON emitted** |
+| 2. ≥3 incidents (≥1 plugin, ≥1 Pi/provider) | [world/incidents/](world/incidents/) + `world/dist/incidents/` | **Coded + JSON emitted** |
 | 3. Public + sealed halves | each incident `.md` | Drafted |
 | 3b. Sim Hours Admission | [ADMISSION.md](ADMISSION.md) | **Blocked** — Sim Hours down |
 | 4. Played (you + baseline agent) | [PLAYS.md](PLAYS.md) | Scaffold only — needs Sim Hours |

@@ -6,7 +6,7 @@ This folder is the **Week 1 task**. Interim due **Wed 20:00 UTC** (30%); final S
 
 | Item | Status |
 |------|--------|
-| World + ≥3 incidents (public/sealed) | Drafted under `interim/world/` |
+| World + ≥3 incidents (public/sealed) | Coded under `interim/world/code/` → JSON in `interim/world/dist/` |
 | `SOURCES.md` / `PREDICTIONS.md` | Drafted |
 | Sim Hours Admission | **Blocked** — platform unreachable |
 | Plays (you + baseline agent) | **Blocked** — needs Sim Hours; scaffold in `interim/PLAYS.md` |
