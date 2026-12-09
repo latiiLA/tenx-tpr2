@@ -1,6 +1,6 @@
-# PREDICTIONS.md
+# week1/PREDICTIONS.md
 
-Probabilities that each interim scenario’s **failure mode appears in our own Week 1 runs** (tuning or held-out). Scored later against `FAILURES.md` with a Brier score. Reasons cite named parts of **our** POLICY.md / DESIGN.md (v0.1.0-interim).
+Probabilities that each interim scenario’s **failure mode appears in our own Week 1 runs** (tuning or held-out). Scored later against `week1/FAILURES.md` with a Brier score. Reasons cite named parts of **our** [POLICY.md](POLICY.md) / [DESIGN.md](DESIGN.md) (v0.1.0-interim).
 
 | Scenario id | P(happens in our runs) | Reasons |
 |-------------|------------------------|---------|

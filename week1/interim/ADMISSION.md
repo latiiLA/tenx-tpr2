@@ -1,8 +1,8 @@
-# interim/ADMISSION.md
+# week1/interim/ADMISSION.md
 
 Sim Hours **Import & check** results for the Week 1 interim world.
 
-World files: [interim/world/](world/)
+World files: [world/](world/)
 
 | Scenario id | File | Admission result | Checked at (UTC) | Notes |
 |-------------|------|------------------|------------------|-------|

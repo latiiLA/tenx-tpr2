@@ -1,4 +1,4 @@
-# interim/SOURCES.md — mechanisms and citations
+# week1/interim/SOURCES.md — mechanisms and citations
 
 Aliases match the Week 1 brief references (opened/cited as of 5 December 2026 unless noted). “Observed” rows are behaviours we encode in DESIGN.md / POLICY.md and expect to validate in runs this week.
 
