@@ -1,0 +1,18 @@
+{
+  "name": "week3-market-operator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Week 3 operator@1.0.0 relay front door for the Market Week practice rehearsal",
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node --check src/index.js && node --check src/operator.js && node --check src/lead.js && node --check src/agents.js && node --check src/world.js && node --check src/policy.js && node --check src/registry.js && node scripts/selfcheck.js && node evals/run.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "dotenv": "^16.4.7"
+  }
+}

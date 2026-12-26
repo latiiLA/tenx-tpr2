@@ -1,0 +1,61 @@
+{
+  "products": [
+    {
+      "id": "delivery-harness",
+      "version": 1,
+      "status": "live",
+      "owner": "owner-developer",
+      "delivers": "A Factory contract v1 front door that takes an order, asks the client's people, and serves deliveries from the live version.",
+      "fit": "Small software teams with a backlog of specified changes.",
+      "price_source": "owner_brief",
+      "does_not": [
+        "It does not invent a client rule that nobody stated.",
+        "It does not treat the Halden refund desk as the policy for a new client."
+      ],
+      "claims": [
+        {
+          "id": "C1",
+          "text": "The harness exposes a Factory contract v1 front door.",
+          "evidence": "week2/harness/src/factory.js"
+        },
+        {
+          "id": "C2",
+          "text": "Unknown clients are discovered by asking the client's people.",
+          "evidence": "week2/harness/src/discover.js"
+        },
+        {
+          "id": "C3",
+          "text": "A repeated delivery request returns the first result.",
+          "evidence": "week2/harness/src/factory.js"
+        }
+      ],
+      "delivery": {
+        "channel": "factory-contract-v1",
+        "order_fields": ["order_id", "kind", "client_name", "request_text"]
+      },
+      "agents": ["lead", "research", "outreach", "conversation", "pilot"]
+    },
+    {
+      "id": "release-note",
+      "version": 1,
+      "status": "live",
+      "owner": "owner-developer",
+      "delivers": "A short release note drawn only from a recorded Week 2 release row.",
+      "fit": "A team that already has a recorded release and wants the note, not a new build.",
+      "price_source": "owner_brief",
+      "does_not": ["It does not create a release that the Week 2 ledger does not already record."],
+      "claims": [
+        {
+          "id": "C4",
+          "text": "Recorded harness releases are listed in the Week 2 release ledger.",
+          "evidence": "week2/RELEASES.md"
+        }
+      ],
+      "delivery": {
+        "channel": "factory-contract-v1",
+        "order_fields": ["order_id", "kind", "client_name", "request_text"]
+      },
+      "agents": ["lead", "research", "outreach", "conversation", "pilot"]
+    }
+  ]
+}

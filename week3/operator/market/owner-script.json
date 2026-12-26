@@ -1,0 +1,12 @@
+{
+  "goal": "Book qualified calls and start approved paid pilots.",
+  "approvals": {
+    "outreach-v1": "approved",
+    "reply-v1": "approved",
+    "discount": "refused",
+    "pilot": "approved only after the team agrees and the price matches the brief"
+  },
+  "changes": [
+    { "after": "week 2", "price": "owner changes the approved price in the brief" }
+  ]
+}
