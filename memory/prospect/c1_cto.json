@@ -1,0 +1,38 @@
+{
+  "scope": "prospect",
+  "id": "c1_cto",
+  "entries": [
+    {
+      "key": "last_inbound",
+      "value": "Hi — we are a 40-person SaaS team with a heavy PR backlog. Can we book a discovery call this week and confirm your security/CI evidence for our staff engineer Priya Nair?",
+      "source": "deliver",
+      "at": "2026-12-26T18:34:56.210Z",
+      "replaced_by": "2026-12-26T18:53:09.563Z",
+      "forgotten": false
+    },
+    {
+      "key": "last_outbound",
+      "value": "Your discovery call is booked. What we can evidence: Automated pre-merge lint, typecheck, and regression test gating on every PR (ev-ci-gate); Immutable per-change provenance log with actor identity and timestamps (ev-audit-log); SOC 2 Type I report (cloud multi-tenant SaaS, encryption in transit TLS 1.3 and at rest AES-256) (ev-soc2-type1).",
+      "source": "outreach",
+      "at": "2026-12-26T18:35:01.384Z",
+      "replaced_by": "2026-12-26T18:53:17.059Z",
+      "forgotten": false
+    },
+    {
+      "key": "last_inbound",
+      "value": "Confirmed SOC 2 Type I, CI gate and audit log evidence look solid. Elena is ready to submit our Product A pilot order for week-2 start at $4,000.",
+      "source": "deliver",
+      "at": "2026-12-26T18:53:09.563Z",
+      "replaced_by": null,
+      "forgotten": false
+    },
+    {
+      "key": "last_outbound",
+      "value": "Thank you. The current Product A pilot price is $4,000. I have your week-2 start and will confirm as soon as the order is through.",
+      "source": "outreach",
+      "at": "2026-12-26T18:53:17.059Z",
+      "replaced_by": null,
+      "forgotten": false
+    }
+  ]
+}

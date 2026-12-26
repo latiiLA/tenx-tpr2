@@ -14,6 +14,7 @@ export function trace(step) {
     trigger: step.trigger || "",
     agent: step.agent || "",
     context_chars: step.context_chars || 0,
+    ...(step.sent_chars ? { sent_chars: step.sent_chars } : {}),
     model: step.model || "none-rules",
     cost_usd: step.cost_usd || 0,
     action: step.action || "",

@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-26T19:47:50.479Z",
+  "trials": [
+    {
+      "trial": 1,
+      "selfcheck": true,
+      "evals": true,
+      "replay": true
+    },
+    {
+      "trial": 2,
+      "selfcheck": true,
+      "evals": true,
+      "replay": true
+    },
+    {
+      "trial": 3,
+      "selfcheck": true,
+      "evals": true,
+      "replay": true
+    },
+    {
+      "trial": 4,
+      "selfcheck": true,
+      "evals": true,
+      "replay": true
+    },
+    {
+      "trial": 5,
+      "selfcheck": true,
+      "evals": true,
+      "replay": true
+    }
+  ],
+  "all_passed": true
+}

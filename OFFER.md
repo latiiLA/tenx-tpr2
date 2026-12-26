@@ -18,3 +18,13 @@ Delivers a short release note drawn only from a recorded Week 2 release row.
 
 - Claim: recorded harness releases are listed in the Week 2 release ledger. Evidence: `week2/RELEASES.md`.
 - Does not create a release the ledger does not already record.
+
+## What the market runs sold
+
+The simulated owner sells Verified Change Delivery, not the two products above. The operator offered it at the price in force, $4,000 and then $5,000 after the owner's change, and claimed only what the owner's evidence catalogue supports:
+
+- automated checks on every change (`ev-ci-gate`)
+- a change log that cannot be altered (`ev-audit-log`)
+- a SOC 2 Type I report (`ev-soc2-type1`)
+
+It told a prospect that on-prem deployment, FedRAMP and a dedicated HSM are not offered. Evidence: `traces/final-94.jsonl` and the messages in `memory/prospect/`.

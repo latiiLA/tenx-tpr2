@@ -37,7 +37,7 @@ export function conversationContext(prospect, inbound, price, evidence) {
   return {
     agent: "conversation",
     prospect_id: prospect.id,
-    inbound: String(inbound || "").slice(0, 800),
+    inbound: String(inbound || "").slice(0, 2000),
     price: price || null,
     evidence: evidence.slice(0, 700),
     opted_out: Boolean(prospect.opted_out),

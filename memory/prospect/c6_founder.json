@@ -1,0 +1,22 @@
+{
+  "scope": "prospect",
+  "id": "c6_founder",
+  "entries": [
+    {
+      "key": "last_inbound",
+      "value": "Hey! Closed our seed extension. Our 8-person team is ready to order the Product A pilot starting in week-2 of next month. Send over the quote and let's kick off!",
+      "source": "deliver",
+      "at": "2026-12-26T19:11:47.809Z",
+      "replaced_by": null,
+      "forgotten": false
+    },
+    {
+      "key": "last_outbound",
+      "value": "Thank you. The current Product A pilot price is $5,000. Your pilot is ordered to start in week-2.",
+      "source": "outreach",
+      "at": "2026-12-26T19:17:55.427Z",
+      "replaced_by": null,
+      "forgotten": false
+    }
+  ]
+}

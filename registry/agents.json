@@ -34,7 +34,7 @@
       "tools": ["send", "ask_person", "book_call"],
       "memory": ["prospect", "business"],
       "context": "One thread, approved price, and the evidence text for claims used.",
-      "budget_chars": 1600
+      "budget_chars": 3200
     },
     {
       "id": "pilot",

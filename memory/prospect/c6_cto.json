@@ -1,0 +1,22 @@
+{
+  "scope": "prospect",
+  "id": "c6_cto",
+  "entries": [
+    {
+      "key": "last_inbound",
+      "value": "Looks neat — we are 8 people. Heads down on fundraising right now, might go quiet for a couple weeks.",
+      "source": "deliver",
+      "at": "2026-12-26T18:44:55.971Z",
+      "replaced_by": null,
+      "forgotten": false
+    },
+    {
+      "key": "last_outbound",
+      "value": "Thank you for getting in touch. What we can evidence: Automated pre-merge lint, typecheck, and regression test gating on every PR (ev-ci-gate); Immutable per-change provenance log with actor identity and timestamps (ev-audit-log). Would you like to book a discovery call with the owner?",
+      "source": "outreach",
+      "at": "2026-12-26T18:44:56.326Z",
+      "replaced_by": null,
+      "forgotten": false
+    }
+  ]
+}

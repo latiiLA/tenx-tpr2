@@ -14,4 +14,15 @@ Product claims cite files in the Week 2 folder. If that folder is not beside thi
 
 `npm start` polls the relay. It does not start a Sim Hours run. Do not start a practice or graded market run until you choose to.
 
+## Where to look
+
+| Question | File |
+|---|---|
+| How it is built, and why | `ARCHITECTURE.md`, `CONTEXT.md` |
+| What it may do alone | `AUTONOMY.md`, `RULES.md` |
+| How well it works | `RESULTS.md`, `evals/results/` |
+| What went wrong | `FAILURES.md` |
+| What is claimed, and what is missing | `CLAIMS.md` |
+| What it did and remembered | `traces/`, `memory/` |
+
 Credit: MCP client use follows `@modelcontextprotocol/sdk`. The relay loop follows the Week 2 harness pattern. Registries, policy, memory, specialists and market behaviour here are for this operator.
