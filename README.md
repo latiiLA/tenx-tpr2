@@ -5,7 +5,6 @@ Relay front door for `operator@1.0.0`.
 The lead agent loads the owner, product and agent registries, then delegates to research, outreach, conversation and pilot. World tool names come from the live door at run time. A non-https contract-check door is accepted and does not call the world.
 
 ```bash
-cd week3/operator
 npm install
 npm run check
 npm start
