@@ -22,6 +22,9 @@ export function readMemory(scope, id) {
 
 export function writeMemory(scope, id, key, value, source) {
   const doc = readMemory(scope, id);
+  // Re-reading the same fact is not a new version of it.
+  const live = doc.entries.filter((entry) => entry.key === key && !entry.replaced_by && !entry.forgotten).at(-1);
+  if (live && JSON.stringify(live.value) === JSON.stringify(value)) return doc;
   const now = new Date().toISOString();
   for (const entry of doc.entries) {
     if (entry.key === key && !entry.replaced_by) entry.replaced_by = now;

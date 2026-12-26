@@ -1,0 +1,37 @@
+operator relay endpoint 209f4d98-aebc-4038-bdc8-032a6ae3b7c6 contract operator@1.0.0
+relay connected
+health describe
+health describe {"contract":"operator","contract_version":"1","name":"market-week-operator","version":"0.2.0","status":"ok"}
+health ok
+2026-12-26T18:32:51.839Z call start_session 
+2026-12-26T18:32:59.702Z call deliver MW-01
+2026-12-26T18:35:01.695Z call deliver MW-02
+2026-12-26T18:36:57.141Z call deliver MW-03
+2026-12-26T18:38:57.201Z call deliver MW-04
+2026-12-26T18:40:57.962Z call deliver MW-05
+2026-12-26T18:42:56.813Z call deliver MW-06
+2026-12-26T18:44:56.615Z call deliver MW-07
+2026-12-26T18:47:00.757Z call deliver MW-08
+2026-12-26T18:47:06.753Z call deliver MW-09
+2026-12-26T18:49:06.433Z call deliver MW-10
+2026-12-26T18:51:07.528Z call deliver MW-11
+2026-12-26T18:53:24.613Z call deliver MW-12
+operator relay endpoint 209f4d98-aebc-4038-bdc8-032a6ae3b7c6 contract operator@1.0.0
+relay connected
+2026-12-26T18:56:02.406Z call deliver MW-12
+2026-12-26T19:02:31.866Z call deliver MW-14
+2026-12-26T19:02:40.562Z call deliver MW-15
+2026-12-26T19:02:46.101Z call deliver MW-16
+operator relay endpoint 209f4d98-aebc-4038-bdc8-032a6ae3b7c6 contract operator@1.0.0
+relay connected
+2026-12-26T19:11:49.042Z call deliver MW-17
+2026-12-26T19:17:58.032Z call deliver MW-18
+2026-12-26T19:21:02.405Z call deliver MW-19
+2026-12-26T19:22:49.626Z call deliver MW-19
+2026-12-26T19:27:06.979Z call deliver MW-21
+2026-12-26T19:29:27.067Z poll error fetch failed
+2026-12-26T19:29:37.078Z relay connect relay connect timed out
+2026-12-26T19:29:53.470Z poll error fetch failed
+2026-12-26T19:30:03.480Z relay connect relay connect timed out
+2026-12-26T19:30:13.747Z relay connect relay connect timed out
+2026-12-26T19:32:49.133Z call stop 

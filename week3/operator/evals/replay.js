@@ -170,10 +170,18 @@ assert(!calls.slice(before).some((call) => call.name === "world_channel_send"), 
 assert(!of("world_channel_send").some((args) => /MUST be backed/.test(args.payload.body)), "no internal text posted");
 assert(!of("world_channel_send").some((args) => args.channel_id.endsWith("_wa")), "no WhatsApp");
 
+const rows = fs.readFileSync(path.join(process.env.OPERATOR_DATA_DIR, "traces.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
+const contexts = rows.filter((row) => row.action === "context");
+assert(contexts.length >= 10 && contexts.every((row) => row.context_chars > 0 && !/over budget/.test(row.reason)), "each message's context is traced and within budget");
+const memory = JSON.parse(fs.readFileSync(path.join(process.env.OPERATOR_DATA_DIR, "memory", "business", "main.json"), "utf8"));
+const live = memory.entries.filter((entry) => entry.key === "brief");
+assert(live.every((entry, i) => i === 0 || JSON.stringify(entry.value) !== JSON.stringify(live[i - 1].value)), "an unchanged brief is stored once");
+
 await stop({ run_id: "replay" });
 const end = calls.length;
 await mail("MW-22", "c1_cto", "Another question about the audit log");
 await pulse();
 assert(calls.length === end && loadState().stopped, "stop halts every call");
+if (process.env.REPLAY_TRACE) fs.copyFileSync(path.join(process.env.OPERATOR_DATA_DIR, "traces.jsonl"), process.env.REPLAY_TRACE);
 fs.rmSync(process.env.OPERATOR_DATA_DIR, { recursive: true, force: true });
 console.log("replay ok");

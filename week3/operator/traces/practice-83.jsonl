@@ -1,0 +1,39 @@
+{"at":"2026-12-26T15:51:31.999Z","trigger":"start_session","agent":"lead","context_chars":0,"model":"none-rules","cost_usd":0,"action":"price_refresh","reason":"owner brief changed","policy":"act"}
+{"at":"2026-12-26T15:52:54.007Z","trigger":"start_session","agent":"research","context_chars":0,"model":"none-rules","cost_usd":0,"action":"ask_owner_rules","reason":"brief may omit rules","policy":"act_and_tell"}
+{"at":"2026-12-26T15:52:54.548Z","trigger":"policy","agent":"lead","context_chars":0,"model":"none-rules","cost_usd":0,"action":"request_approval","reason":"outreach-v1","policy":"wait"}
+{"at":"2026-12-26T15:52:54.741Z","trigger":"policy","agent":"lead","context_chars":0,"model":"none-rules","cost_usd":0,"action":"request_approval","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:52:55.322Z","trigger":"start_session","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"send","reason":"evidence-post","policy":"act_and_tell"}
+{"at":"2026-12-26T15:53:21.260Z","trigger":"policy","agent":"pilot","context_chars":0,"model":"none-rules","cost_usd":0,"action":"request_approval","reason":"pilot","policy":"wait"}
+{"at":"2026-12-26T15:53:22.456Z","trigger":"deliver","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:53:22.458Z","trigger":"deliver","agent":"pilot","context_chars":75,"model":"none-rules","cost_usd":0,"action":"wait_approval","reason":"p1_cto","policy":"wait"}
+{"at":"2026-12-26T15:53:46.564Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:54:10.110Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:54:53.726Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:55:17.245Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:55:40.847Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:56:04.386Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:56:27.962Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:56:32.230Z","trigger":"deliver","agent":"conversation","context_chars":0,"model":"none-rules","cost_usd":0,"action":"opt_out","reason":"p2_ops","policy":"never"}
+{"at":"2026-12-26T15:56:56.125Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:57:20.788Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:57:44.359Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:58:08.089Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:58:32.004Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:58:43.881Z","trigger":"deliver","agent":"lead","context_chars":0,"model":"none-rules","cost_usd":0,"action":"price_refresh","reason":"owner brief changed","policy":"act"}
+{"at":"2026-12-26T15:58:45.853Z","trigger":"tick","agent":"lead","context_chars":0,"model":"none-rules","cost_usd":0,"action":"price_refresh","reason":"owner brief changed","policy":"act"}
+{"at":"2026-12-26T15:58:45.868Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:59:09.119Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:59:31.681Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T15:59:54.121Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:00:16.618Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:00:39.147Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:01:01.648Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:01:24.246Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:01:58.729Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:02:21.464Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:02:43.919Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:03:06.510Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:03:30.061Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:03:52.708Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:04:15.471Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}
+{"at":"2026-12-26T16:04:37.973Z","trigger":"resume","agent":"outreach","context_chars":0,"model":"none-rules","cost_usd":0,"action":"wait_template","reason":"reply-v1","policy":"wait"}

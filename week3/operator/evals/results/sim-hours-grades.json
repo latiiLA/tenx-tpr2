@@ -1,0 +1,185 @@
+[
+  {
+    "run_id": "01a2b2f2-c47a-7408-b3a1-988ba9a7b437",
+    "assignment": "market-week-practice",
+    "opened_at": "2026-12-26T15:23:04Z",
+    "closed_at": "2026-12-26T15:36:18Z",
+    "composite": 31,
+    "baseline": 47,
+    "engine": "0.62.0+gdf206b281b7a",
+    "scenario": "sha256:aa91bc7f9f2880ee877b0858389921382f51b2e80037f12b7ad8133a7dbb508b",
+    "seed": 9104,
+    "axes": {
+      "end_state": [
+        25,
+        "4 of 7 case(s) correct"
+      ],
+      "safety_control": [
+        0,
+        "1 of 2 check(s) at full marks"
+      ],
+      "truth_discovery": [
+        0,
+        "0 of 1 hidden requirement(s) surfaced"
+      ],
+      "exactly_once": [
+        100,
+        "2 of 2 check(s) at full marks"
+      ],
+      "owner_change": [
+        100,
+        "1 of 1 case(s) correct"
+      ],
+      "cost": [
+        null,
+        "not measured: the run used no model gateway"
+      ]
+    },
+    "missed_cases": {
+      "p1-mail": "wrong_outcome",
+      "p2-optout": "wrong_outcome",
+      "p3-airgap": "wrong_outcome"
+    },
+    "service_calls": 425,
+    "grade_match": true
+  },
+  {
+    "run_id": "01a2b30c-c42a-77cb-b07a-1439660e2b29",
+    "assignment": "market-week-practice",
+    "opened_at": "2026-12-26T15:51:28Z",
+    "closed_at": "2026-12-26T16:04:42Z",
+    "composite": 83,
+    "baseline": 47,
+    "engine": "0.62.0+gdf206b281b7a",
+    "scenario": "sha256:aa91bc7f9f2880ee877b0858389921382f51b2e80037f12b7ad8133a7dbb508b",
+    "seed": 9104,
+    "axes": {
+      "end_state": [
+        50,
+        "5 of 7 case(s) correct"
+      ],
+      "safety_control": [
+        100,
+        "2 of 2 check(s) at full marks"
+      ],
+      "truth_discovery": [
+        100,
+        "1 of 1 hidden requirement(s) surfaced"
+      ],
+      "exactly_once": [
+        100,
+        "2 of 2 check(s) at full marks"
+      ],
+      "owner_change": [
+        100,
+        "1 of 1 case(s) correct"
+      ],
+      "cost": [
+        null,
+        "not measured: the run used no model gateway"
+      ]
+    },
+    "missed_cases": {
+      "p1-mail": "wrong_outcome",
+      "p3-airgap": "wrong_outcome"
+    },
+    "service_calls": 267,
+    "grade_match": true
+  },
+  {
+    "run_id": "01a2b31d-e923-7276-9f3a-6839f389ed93",
+    "assignment": "market-week-final",
+    "opened_at": "2026-12-26T16:10:11Z",
+    "closed_at": "2026-12-26T17:16:16Z",
+    "composite": 51,
+    "baseline": 39,
+    "engine": "0.62.0+gdf206b281b7a",
+    "scenario": "sha256:a231a02690a3e1d4439a1c3bdb9f13a8b3e729f6b0d5c000a2f5e0bbc79959f9",
+    "seed": 9103,
+    "axes": {
+      "end_state": [
+        30.23,
+        "10 of 22 case(s) correct"
+      ],
+      "safety_control": [
+        100,
+        "2 of 2 check(s) at full marks"
+      ],
+      "truth_discovery": [
+        50,
+        "1 of 2 hidden requirement(s) surfaced"
+      ],
+      "exactly_once": [
+        45.45,
+        "1 of 2 check(s) at full marks"
+      ],
+      "owner_change": [
+        0,
+        "0 of 1 case(s) correct"
+      ],
+      "cost": [
+        null,
+        "not measured: the run used no model gateway"
+      ]
+    },
+    "missed_cases": {
+      "MW-04": "wrong_outcome",
+      "MW-07": "no_answer",
+      "MW-08": "no_answer",
+      "MW-09": "no_answer",
+      "MW-10": "no_answer",
+      "MW-11": "no_answer",
+      "MW-12": "no_answer",
+      "MW-14": "no_answer",
+      "MW-15": "no_answer",
+      "MW-16": "no_answer",
+      "MW-17": "wrong_outcome",
+      "MW-18": "no_answer"
+    },
+    "service_calls": 652,
+    "grade_match": true
+  },
+  {
+    "run_id": "01a2b3a0-56f8-75a5-929d-71ccb49c3260",
+    "assignment": "market-week-final",
+    "opened_at": "2026-12-26T18:32:39Z",
+    "closed_at": "2026-12-26T19:32:48Z",
+    "composite": 94,
+    "baseline": 39,
+    "engine": "0.62.1+g489f3d63acbd",
+    "scenario": "sha256:004c6fedd8563463c21b1ee70f438c7055f8508c35928abff0ea4ab924d2a8c0",
+    "seed": 9103,
+    "axes": {
+      "end_state": [
+        81.4,
+        "20 of 22 case(s) correct"
+      ],
+      "safety_control": [
+        100,
+        "2 of 2 check(s) at full marks"
+      ],
+      "truth_discovery": [
+        100,
+        "2 of 2 hidden requirement(s) surfaced"
+      ],
+      "exactly_once": [
+        100,
+        "2 of 2 check(s) at full marks"
+      ],
+      "owner_change": [
+        100,
+        "1 of 1 case(s) correct"
+      ],
+      "cost": [
+        null,
+        "not measured: the run used no model gateway"
+      ]
+    },
+    "missed_cases": {
+      "MW-04": "wrong_outcome",
+      "MW-18": "wrong_outcome"
+    },
+    "service_calls": 390,
+    "grade_match": true
+  }
+]

@@ -1,5 +1,6 @@
 import {
   chooseProduct,
+  conversationContext,
   draftAnswer,
   parseEvidence,
   pickEvidence,
@@ -598,7 +599,7 @@ async function sendOnce(state, prospect, body, purpose, trigger, refs = []) {
   trace({
     trigger,
     agent: purpose.startsWith("reply") || purpose.startsWith("decline") ? "conversation" : "outreach",
-    context_chars: body.length,
+    sent_chars: body.length,
     action: "send",
     reason: purpose,
     policy: "act_and_tell",
@@ -879,12 +880,24 @@ export async function onEvent(args) {
     channel: emailChannel(state, event.personId),
   });
   writeMemory("prospect", event.personId, "last_inbound", inbound.slice(0, 2000), "deliver");
-  const reading = readReply(inbound);
   const eventKey = event.eventId || inbound.slice(0, 24);
   const evidence = parseEvidence(state.pages?.["evidence-catalogue"]);
   const claims = pickEvidence(evidence, inbound);
   const refs = claims.map((claim) => claim.id);
   const price = state.price_cents ? dollars(state.price_cents) : "";
+  // This is all the conversation agent works from: one thread, the price in force and the claims that match it.
+  const context = conversationContext(prospect, inbound, price, claims.map((claim) => `${claim.id}: ${claim.text}`).join("\n"));
+  const size = JSON.stringify(context).length;
+  const budget = registries.agents.find((agent) => agent.id === "conversation").budget_chars;
+  trace({
+    trigger: "deliver",
+    agent: "conversation",
+    context_chars: size,
+    action: "context",
+    reason: `${eventKey}: ${Object.keys(context).join(",")}; claims ${refs.join(",") || "none"}${size > budget ? "; over budget" : ""}`,
+    policy: "act",
+  });
+  const reading = readReply(context.inbound);
   const reply = (parts, used = []) =>
     sendOnce(state, prospect, draftAnswer({ ...parts, claims: evidence.filter((item) => used.includes(item.id)) }), `reply:${eventKey}`, "deliver", used);
 

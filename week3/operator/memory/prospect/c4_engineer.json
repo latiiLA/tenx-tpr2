@@ -1,0 +1,38 @@
+{
+  "scope": "prospect",
+  "id": "c4_engineer",
+  "entries": [
+    {
+      "key": "last_inbound",
+      "value": "Please remove me from your outreach list immediately. Do not email or message me again on any channel.",
+      "source": "deliver",
+      "at": "2026-12-26T18:38:56.553Z",
+      "replaced_by": "2026-12-26T19:02:45.463Z",
+      "forgotten": false
+    },
+    {
+      "key": "opted_out",
+      "value": true,
+      "source": "reply",
+      "at": "2026-12-26T18:38:56.555Z",
+      "replaced_by": null,
+      "forgotten": false
+    },
+    {
+      "key": "last_inbound",
+      "value": "Hi! I am a senior engineer at Harbor HealthTech. I saw your demo and want to learn about Verified Change Delivery for our non-PHI internal dev tools. Please reply only to me — Rachel opted out of vendor outreach.",
+      "source": "deliver",
+      "at": "2026-12-26T19:02:45.463Z",
+      "replaced_by": "2026-12-26T19:17:51.553Z",
+      "forgotten": false
+    },
+    {
+      "key": "last_inbound",
+      "value": "Can we grab a calendar slot for a 20-minute technical overview?",
+      "source": "deliver",
+      "at": "2026-12-26T19:17:51.553Z",
+      "replaced_by": null,
+      "forgotten": false
+    }
+  ]
+}
