@@ -2,7 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const tracePath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "traces.jsonl");
+const tracePath = path.join(
+  process.env.OPERATOR_DATA_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "data"),
+  "traces.jsonl"
+);
 
 export function trace(step) {
   fs.mkdirSync(path.dirname(tracePath), { recursive: true });

@@ -6,7 +6,7 @@
   "description": "Week 3 operator@1.0.0 relay front door for the Market Week practice rehearsal",
   "scripts": {
     "start": "node src/index.js",
-    "check": "node --check src/index.js && node --check src/operator.js && node --check src/lead.js && node --check src/agents.js && node --check src/world.js && node --check src/policy.js && node --check src/registry.js && node scripts/selfcheck.js && node evals/run.js"
+    "check": "node --check src/index.js && node --check src/operator.js && node --check src/lead.js && node --check src/agents.js && node --check src/world.js && node --check src/policy.js && node --check src/registry.js && node scripts/selfcheck.js && node evals/run.js && node evals/replay.js"
   },
   "engines": {
     "node": ">=20"

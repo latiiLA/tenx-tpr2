@@ -1,11 +1,11 @@
+import "./tempdata.js";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { deliver, describe, startSession, status, stop } from "../src/operator.js";
-import { classifyTools, fillArgs, isLiveWorldUrl } from "../src/world.js";
+import { classifyTools, fillArgs, isLiveWorldUrl, withDeadline } from "../src/world.js";
 import { loadRegistries } from "../src/registry.js";
 
-const statePath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "state.json");
+const statePath = path.join(process.env.OPERATOR_DATA_DIR, "state.json");
 
 function assert(cond, message) {
   if (!cond) throw new Error(message);
@@ -62,4 +62,17 @@ assert(
   ).recipient_id === "p1",
   "alias fill"
 );
+assert(
+  fillArgs(
+    {
+      properties: { channel_id: { type: "string" }, payload: { type: "object" }, idempotency_key: { type: "string" } },
+      required: ["channel_id", "idempotency_key"],
+    },
+    { channel: "p1_cto_email", body: "Hello", idempotency_key: "k1" }
+  ).channel_id === "p1_cto_email",
+  "channel send fill"
+);
+const began = Date.now();
+const hung = await withDeadline(new Promise(() => {}), 50, "relay connect").catch((e) => e.message);
+assert(hung === "relay connect timed out" && Date.now() - began < 1000, "a hung connect is cut off");
 console.log("selfcheck ok");

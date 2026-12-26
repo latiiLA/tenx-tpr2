@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { handleCall, pulse } from "./operator.js";
+import { withDeadline } from "./world.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(here, "..", ".env") });
@@ -38,23 +39,21 @@ async function connect() {
     requestInit: { headers: { Authorization: `Bearer ${key}` } },
   });
   const client = new Client({ name: "market-week-operator", version: "0.1.0" });
-  await client.connect(transport);
+  await withDeadline(client.connect(transport), 10000, "relay connect");
   return client;
 }
 
+// Never give up on a lost network: a run is still delivering events while we are away.
 async function connectWithRetry() {
-  let last;
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; ; i++) {
     try {
       return await connect();
     } catch (e) {
-      last = e;
       if (/\b401\b|unauthenticated|invalid_token/i.test(String(e.message))) throw e;
-      console.error("relay connect", e.message || e);
-      await new Promise((r) => setTimeout(r, Math.min(1200, 150 * (i + 1))));
+      console.error(new Date().toISOString(), "relay connect", e.message || e);
+      await new Promise((r) => setTimeout(r, Math.min(3000, 250 * (i + 1))));
     }
   }
-  throw last;
 }
 
 function makeRelay(clientRef) {
@@ -65,6 +64,19 @@ function makeRelay(clientRef) {
     return run;
   }
   return {
+    // The work is done by now, so a dropped connection must not lose the answer.
+    async answer(args) {
+      for (let i = 0; ; i++) {
+        try {
+          return await this.call("endpoint_reply", args);
+        } catch (e) {
+          if (i === 2 || /\b401\b|unauthenticated|invalid_token/i.test(String(e.message))) throw e;
+          console.warn("reply retry", e.message);
+          clientRef.client.close().catch(() => {});
+          clientRef.client = await connectWithRetry();
+        }
+      }
+    },
     call(name, args = {}) {
       return locked(async () => {
         const waitS = Number(args.wait_s) || 0;
@@ -80,7 +92,7 @@ function makeRelay(clientRef) {
 }
 
 async function reply(relay, messageId, output) {
-  return relay.call("endpoint_reply", { message_id: messageId, output });
+  return relay.answer({ message_id: messageId, output });
 }
 
 async function handleItem(relay, item) {
@@ -107,11 +119,12 @@ async function handleItem(relay, item) {
       const args = item.arguments || item.args || {};
       const output = await handleCall(tool, args);
       await reply(relay, messageId, output);
-      console.log("call", tool);
+      console.log(new Date().toISOString(), "call", tool, args.event_id || "");
       return;
     }
     if (kind === "webhook" || kind === "probe") {
       await reply(relay, messageId, kind === "probe" ? { status: 200, body: { ok: true } } : {});
+      if (kind === "webhook") await pulse().catch((e) => console.warn("webhook", e.message));
       return;
     }
     await reply(relay, messageId, { accepted: true });
@@ -140,10 +153,8 @@ async function main() {
         continue;
       }
       const messageId = item.message_id || item.id;
-      if (seen.has(messageId)) {
-        await reply(relay, messageId, item.kind === "health" ? await handleCall("describe", {}) : { accepted: true });
-        continue;
-      }
+      // Every call is idempotent, so a redelivery gets its real answer again.
+      if (seen.has(messageId)) console.log("redelivered", messageId);
       seen.add(messageId);
       await handleItem(relay, item);
     } catch (e) {
@@ -151,12 +162,8 @@ async function main() {
         console.error("relay 401 — stopping; do not retry");
         process.exit(1);
       }
-      console.error("poll error", e.message || e);
-      try {
-        await clientRef.client.close();
-      } catch {
-        /* ignore */
-      }
+      console.error(new Date().toISOString(), "poll error", e.message || e);
+      clientRef.client.close().catch(() => {});
       clientRef.client = await connectWithRetry();
       relay = makeRelay(clientRef);
     }
