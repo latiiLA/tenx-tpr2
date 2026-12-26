@@ -1,5 +1,6 @@
 import { closeLead, heartbeat, onEvent, openLead } from "./lead.js";
 import { loadState, saveState } from "./state.js";
+import { trace } from "./trace.js";
 
 const NAME = "market-week-operator";
 const VERSION = "0.2.0";
@@ -32,6 +33,20 @@ export async function startSession(args = {}) {
     state.hidden_rules = [];
     state.pulse = 0;
     state.accepted = {};
+    state.pages = {};
+    state.channels = [];
+    state.leads = [];
+    state.personas = [];
+    state.price = null;
+    state.price_cents = null;
+    state.price_override = null;
+    state.pending = {};
+    state.handled = [];
+    state.ops_answer = "";
+    state.brief = "";
+    state.goal = "";
+    state.forecast = null;
+    state.posted = false;
   }
   state.run_id = runId;
   state.stopped = false;
@@ -43,6 +58,7 @@ export async function startSession(args = {}) {
     await openLead(args);
   } catch (e) {
     if (/\b401\b/.test(String(e.message))) throw e;
+    trace({ trigger: "start_session", agent: "lead", action: "start_failed", reason: String(e.message).slice(0, 300), policy: "act" });
   }
   return answer;
 }
@@ -56,6 +72,7 @@ export async function deliver(args = {}) {
       await onEvent(args);
     } catch (e) {
       if (/\b401\b/.test(String(e.message))) throw e;
+      trace({ trigger: "deliver", agent: "lead", action: "event_failed", reason: `${key}: ${String(e.message).slice(0, 300)}`, policy: "act" });
     }
   }
   const latest = loadState();

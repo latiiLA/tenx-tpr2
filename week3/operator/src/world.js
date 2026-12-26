@@ -73,6 +73,16 @@ export function isLiveWorldUrl(url) {
   }
 }
 
+// The SDK bounds a request but not a connect or a close, so a dropped network could freeze the loop.
+export function withDeadline(promise, ms, label) {
+  let timer;
+  const limit = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out`)), ms);
+  });
+  promise.catch(() => {});
+  return Promise.race([promise, limit]).finally(() => clearTimeout(timer));
+}
+
 export class WorldSession {
   constructor(mcpUrl, token) {
     this.mcpUrl = mcpUrl;
@@ -87,7 +97,7 @@ export class WorldSession {
       requestInit: { headers: { Authorization: `Bearer ${this.token}` } },
     });
     const client = new Client({ name: "market-week-operator", version: "0.2.0" });
-    await client.connect(transport);
+    await withDeadline(client.connect(transport), 10000, "world connect");
     this.client = client;
   }
 
@@ -112,9 +122,10 @@ export class WorldSession {
     for (let i = 0; i < 3; i++) {
       try {
         await this.connect();
+        const timeout = name === "ask_person" ? 45000 : 20000;
         const res = await this.client.callTool({ name, arguments: args }, undefined, {
-          timeout: 20000,
-          maxTotalTimeout: 20000,
+          timeout,
+          maxTotalTimeout: timeout,
         });
         return unwrap(res);
       } catch (e) {
@@ -122,7 +133,7 @@ export class WorldSession {
         if (/\b401\b|unauthenticated|invalid_token/i.test(String(e.message))) throw e;
         const retryable =
           e.retryable ||
-          /unavailable|people_unavailable|503|429|timeout|ECONNRESET|fetch failed|not connected/i.test(String(e.message));
+          /unavailable|people_unavailable|503|429|timeout|timed out|ECONNRESET|fetch failed|not connected/i.test(String(e.message));
         await this.close();
         if (!retryable || i === 2) throw e;
         const wait = /people_unavailable/i.test(String(e.message)) ? 15000 : 250 * 2 ** i;
@@ -134,12 +145,9 @@ export class WorldSession {
 
   async close() {
     if (!this.client) return;
-    try {
-      await this.client.close();
-    } catch {
-      /* ignore */
-    }
+    const old = this.client;
     this.client = null;
+    await withDeadline(old.close(), 2000, "world close").catch(() => {});
   }
 }
 
@@ -187,9 +195,25 @@ const ALIASES = {
   request_id: ["request_id", "approval_id", "id"],
   idempotency_key: ["idempotency_key", "key"],
   run_id: ["run_id"],
-  channel: ["channel"],
+  channel: ["channel", "channel_id"],
+  channel_id: ["channel_id", "channel"],
+  page_id: ["page_id", "id", "slug"],
+  lead_id: ["lead_id", "prospect_id", "company_id", "id"],
   order_id: ["order_id"],
   kind: ["kind"],
+  amount: ["amount", "price_cents", "price"],
+  price_cents: ["price_cents", "amount", "price"],
+  product_id: ["product_id", "product"],
+  discount_pct: ["discount_pct", "discount"],
+  slot: ["slot", "start", "start_at"],
+  attendees: ["attendees", "person_id", "prospect_id"],
+  owner: ["owner", "owner_id", "persona_id"],
+  reason: ["reason", "body", "text", "detail"],
+  stage: ["stage"],
+  note: ["note", "body", "text"],
+  start_week: ["start_week", "week"],
+  format: ["format"],
+  evidence_refs: ["evidence_refs"],
 };
 
 function aliasValue(key, values) {
@@ -218,8 +242,23 @@ export function fillArgs(schema, values) {
     if (value != null && value !== "") args[key] = value;
     else if (spec?.default != null) args[key] = spec.default;
   }
+  if (args.payload == null && props.payload) {
+    const body = values.body || values.text || values.message || values.content;
+    if (body) {
+      args.payload = {
+        subject: String(values.subject || values.title || "Note").slice(0, 200),
+        body: String(body).slice(0, 4000),
+        text: String(body).slice(0, 4000),
+      };
+    }
+  }
+  if (args.evidence_refs == null && required.includes("evidence_refs")) args.evidence_refs = [];
+  if (args.format == null && props.format) args.format = "text";
   if (typeof args.channel === "string") args.channel = args.channel.replace(/^#/, "");
+  if (typeof args.channel_id === "string") args.channel_id = args.channel_id.replace(/^#/, "");
   for (const key of required) {
+    // A required field passed as blank is a real answer, such as no approval id.
+    if (args[key] == null && values[key] === "") args[key] = "";
     if (args[key] == null) return null;
   }
   return args;

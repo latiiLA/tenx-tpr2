@@ -2,7 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "memory");
+const root = path.join(
+  process.env.OPERATOR_DATA_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "data"),
+  "memory"
+);
 
 function fileFor(scope, id) {
   const safe = String(id || "main").replace(/[^a-zA-Z0-9._-]/g, "_");

@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const statePath = path.join(root, "data", "state.json");
+const statePath = path.join(process.env.OPERATOR_DATA_DIR || path.join(root, "data"), "state.json");
 
 const empty = () => ({
   run_id: null,

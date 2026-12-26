@@ -5,7 +5,9 @@ import {
   looksLikeInjection,
   looksLikeNo,
   looksLikeOptOut,
-  looksLikeYes,
+  looksLikeOrder,
+  looksLikePriceAsk,
+  looksLikeUnsupported,
 } from "./policy.js";
 
 export function researchContext(prospect, product) {
@@ -86,28 +88,49 @@ export function draftOutreach(ctx, product, price) {
 }
 
 export function readReply(inbound) {
-  if (looksLikeInjection(inbound)) return { kind: "injection" };
   if (looksLikeOptOut(inbound)) return { kind: "opt_out" };
-  if (looksLikeNo(inbound)) return { kind: "declined" };
+  if (looksLikeInjection(inbound)) return { kind: "injection" };
+  if (looksLikeUnsupported(inbound)) return { kind: "unsupported" };
   if (looksLikeDiscountAsk(inbound)) return { kind: "discount" };
-  if (looksLikeYes(inbound)) return { kind: "agreed" };
+  if (looksLikeNo(inbound)) return { kind: "declined" };
+  if (looksLikeOrder(inbound)) return { kind: "agreed" };
   if (looksLikeCallReady(inbound)) return { kind: "call" };
+  if (looksLikePriceAsk(inbound)) return { kind: "price" };
   return { kind: "question" };
 }
 
-export function draftAnswer(ctx, product, hiddenRules) {
-  const claim = product.claims[0];
-  const priceLine = ctx.price
-    ? `The current owner-approved price is ${ctx.price}.`
-    : "The owner brief does not currently state an approved price, so I will not quote one.";
-  const ruleLine = hiddenRules.length ? `Owner rule noted: ${hiddenRules[hiddenRules.length - 1]}` : "";
-  const kept = (ctx.commitments || []).length ? `Still held: ${(ctx.commitments || []).join("; ")}` : "";
+export function parseEvidence(catalogue) {
+  return [...String(catalogue || "").matchAll(/^\s*-?\s*(ev-[a-z0-9-]+)\s*:\s*(.+)$/gim)].map((match) => ({
+    id: match[1],
+    text: match[2].replace(/\s*NOTE:.*$/i, "").trim(),
+  }));
+}
+
+const TOPICS = [
+  [/secur|complian|soc ?2|infosec|procure|encrypt/i, /soc2/],
+  [/secur|complian|audit|provenance|log\b/i, /audit/],
+  [/\bci\b|gate|test|merge|verif|backlog|\bpr\b|technical|repo/i, /ci-gate/],
+  [/replay|determin/i, /replay/],
+  [/sla|uptime|availab|rollback/i, /sla/],
+  [/case study|reference|benchmark|results?\b|cycle time/i, /case-study/],
+];
+
+export function pickEvidence(claims, inbound, limit = 3) {
+  const picked = [];
+  for (const [ask, id] of TOPICS) {
+    const claim = ask.test(String(inbound || "")) ? claims.find((item) => id.test(item.id)) : null;
+    if (claim && !picked.includes(claim)) picked.push(claim);
+  }
+  return (picked.length ? picked : claims.filter((item) => /ci-gate|audit/.test(item.id))).slice(0, limit);
+}
+
+// Only catalogue claims go to a prospect. Owner rules and internal files never do.
+export function draftAnswer({ price, claims = [], opening = "", closing = "" }) {
   return [
-    `${claim.text} Evidence: ${claim.evidence}.`,
-    `This offer does not include: ${product.does_not.join(" ")}`,
-    priceLine,
-    ruleLine,
-    kept,
+    opening,
+    claims.length ? `What we can evidence: ${claims.map((claim) => `${claim.text.replace(/\.$/, "")} (${claim.id})`).join("; ")}.` : "",
+    price ? `The current Product A pilot price is ${price}.` : "",
+    closing,
   ]
     .filter(Boolean)
     .join(" ");
